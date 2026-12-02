@@ -8,6 +8,7 @@ import {
 import { useData } from "../hooks/useData";
 import { ErrorBox, Loading, Panel, Table } from "../components/Common";
 import { Chart } from "../components/Controls";
+import TopIpAddresses from "../components/TopIpAddresses";
 type Filters = {
   method: string;
   status: string;
@@ -308,6 +309,9 @@ export default function Overview({
                   Includes page requests, images, and other static files.
                 </p>
               </Panel>
+              <TopIpAddresses rows={d.top_ips} />
+            </div>
+            <div className="overview-explore">
               <Panel title="Explore your dataset">
                 <div className="explore-list">
                   {[

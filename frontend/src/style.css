@@ -2762,3 +2762,142 @@ nav button {
     transition: none;
   }
 }
+
+/* Overview IP ranking: presentation only; data comes from overview.top_ips. */
+.top-ip-columns {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 42px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.top-ip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.top-ip-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+.top-ip-list li:last-child {
+  margin-bottom: 0;
+}
+.top-ip-rank {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+.top-ip-list li:first-child .top-ip-rank {
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 14%, transparent);
+}
+.top-ip-entry {
+  flex: 1;
+  min-width: 0;
+}
+.top-ip-values {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.top-ip-values code {
+  background: transparent;
+  padding: 0;
+  color: var(--text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.top-ip-values strong {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.top-ip-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.top-ip-track span {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-radius: inherit;
+  opacity: 0.65;
+}
+.top-ip-list li:first-child .top-ip-track span {
+  opacity: 1;
+}
+.top-ip-empty {
+  display: flex;
+  min-height: 237px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.top-ip-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
+  color: var(--teal);
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+.top-ip-empty > strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.top-ip-empty p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 320px;
+  margin: 8px 0 0;
+}
+.overview-explore {
+  margin: 0 0 22px;
+}
+.overview-explore .explore-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.overview-explore .explore-list button {
+  border-bottom: 0;
+  padding: 14px 0;
+  min-width: 0;
+}
+.overview-explore .explore-list button:first-child,
+.overview-explore .explore-list button:last-child {
+  padding: 14px 0;
+}
+@media (max-width: 1000px) {
+  .overview-explore .explore-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .overview-explore .explore-list button {
+    border-bottom: 1px solid var(--line);
+  }
+  .overview-explore .explore-list button:last-child {
+    border-bottom: 0;
+  }
+}
